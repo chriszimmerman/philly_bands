@@ -13,10 +13,11 @@ Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
 
 ## Deploying to Heroku
 
-Heroku deployments use the Docker configuration in `heroku.yml` because the HashNuke classic buildpack does not support Heroku-24. Set the app to the container stack, then deploy as usual:
+Heroku deployments use the Docker configuration in `heroku.yml`. The app must use the `container` stack; selecting `heroku-24` or `heroku-26` runs classic buildpack detection instead and ignores `heroku.yml`, which causes the `No default language could be detected` error. Set and verify the app's stack, then deploy:
 
 ```sh
 heroku stack:set container --app APP_NAME
+heroku stack --app APP_NAME
 git push heroku main
 ```
 

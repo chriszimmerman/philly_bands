@@ -2,6 +2,7 @@ FROM hexpm/elixir:1.19.5-erlang-28.0.4-ubuntu-noble-20260810 AS build
 
 RUN apt-get update -y && apt-get install -y --no-install-recommends \
     build-essential \
+    curl \
     git \
     libncurses-dev \
     libssl-dev \
@@ -22,6 +23,17 @@ COPY lib lib
 COPY priv priv
 COPY assets assets
 COPY rel rel
+
+ARG TARGETARCH
+RUN case "$TARGETARCH" in \
+    amd64) tailwind_target=linux-x64 ;; \
+    arm64) tailwind_target=linux-arm64 ;; \
+    *) echo "Unsupported build architecture: $TARGETARCH" >&2; exit 1 ;; \
+    esac \
+    && curl --fail --location --silent --show-error \
+        "https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.3/tailwindcss-${tailwind_target}" \
+        --output "_build/tailwind-${tailwind_target}" \
+    && chmod +x "_build/tailwind-${tailwind_target}"
 
 RUN mix assets.deploy && mix release
 
