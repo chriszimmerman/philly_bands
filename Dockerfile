@@ -2,6 +2,7 @@ FROM hexpm/elixir:1.19.5-erlang-28.0.4-ubuntu-noble-20260810 AS build
 
 RUN apt-get update -y && apt-get install -y --no-install-recommends \
     build-essential \
+    ca-certificates \
     curl \
     git \
     libncurses-dev \
