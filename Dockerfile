@@ -25,11 +25,10 @@ COPY priv priv
 COPY assets assets
 COPY rel rel
 
-ARG TARGETARCH
-RUN case "$TARGETARCH" in \
+RUN case "$(dpkg --print-architecture)" in \
     amd64) tailwind_target=linux-x64 ;; \
     arm64) tailwind_target=linux-arm64 ;; \
-    *) echo "Unsupported build architecture: $TARGETARCH" >&2; exit 1 ;; \
+    *) echo "Unsupported build architecture: $(dpkg --print-architecture)" >&2; exit 1 ;; \
     esac \
     && curl --fail --location --silent --show-error \
         "https://github.com/tailwindlabs/tailwindcss/releases/download/v3.4.3/tailwindcss-${tailwind_target}" \
